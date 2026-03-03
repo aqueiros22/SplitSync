@@ -1,0 +1,31 @@
+services:
+  # Base de Dados MongoDB
+  mongodb:
+    image: mongo:latest
+    container_name: splitsync_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - splitsync_network
+
+  # Interface visual para ver a base de dados
+  mongo-express:
+    image: mongo-express:latest
+    container_name: splitsync_db_viewer
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_SERVER: mongodb
+    depends_on:
+      - mongodb
+    networks:
+      - splitsync_network
+
+networks:
+  splitsync_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
